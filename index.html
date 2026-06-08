@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Interest Registration</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="logo-section">
+        <!-- Replace with your Ghana logo -->
+        <img src="ghanalogo.jpg" alt="Ghana High Commission Logo">
+
+        <h2>Ghana High Commission, Ottawa</h2>
+    </div>
+
+    <h1>Ticket Interest Registration</h1>
+
+    <div class="notice">
+        <p>
+            Ghanaians in Canada interested in attending the Ghana vs Panama
+            football match in Toronto but who do not have access to tickets
+            should submit their details below.
+        </p>
+    </div>
+
+    <form id="ticketForm">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required>
+
+        <button type="submit">Submit Information</button>
+
+    </form>
+
+    <footer>
+        © 2026 Ghana Ticket Registration Portal | Developed by Komputa
+    </footer>
+
+</div>
+
+<script>
+document.getElementById("ticketForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+
+    const subject = "Ghana vs Panama Ticket Request";
+
+    const body =
+`Full Name: ${name}
+
+Email Address: ${email}`;
+
+    window.location.href =
+    `mailto:ottawa@mfa.gov.gh?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+
+</body>
+</html>
